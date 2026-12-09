@@ -1,7 +1,36 @@
 import ProtocolAccordion from './ProtocolRules';
+import ClearanceCard from './ClearanceCard';
 import { ArrowUpRightIcon, DiamondIcon } from '@phosphor-icons/react'
+import type { ClearanceOption } from '../types/game';
 
 function JackInScreen (){
+
+    const clearanceCardsList : ClearanceOption[] = [
+        {
+            id: 'street-kid',
+            badge: 'LOW ICE',
+            title: 'STREET KID',
+            shardCount: 6,
+            description: 'For the curious. Stay off the radar.',
+            levelTag: 'LEVEL_01',
+        },
+        {
+            id: 'netrunner',
+            badge: 'MODERAET ICE',
+            title: 'NETRUNNER',
+            shardCount: 10,
+            description: 'Know the grid. Trust your memory.',
+            levelTag: 'LEVEL_02',
+        },
+        {
+            id: 'cyberpsycho',
+            badge: 'LETHAL ICE',
+            title: 'CYBERPSYCHO',
+            shardCount: 16,
+            description: 'No safety net. No second chances.',
+            levelTag: 'LEVEL_03',
+        }
+    ]
 
 
     return (
@@ -36,7 +65,9 @@ function JackInScreen (){
                     <span className='levels-count'> 3 levels available</span>
                 </div>
 
-                <div className="clearance-cards-container" id='clearanceContainer'></div>
+                <div className="clearance-cards-container" id='clearanceContainer'>
+                    {clearanceCardsList.map( (cardObj) => (<ClearanceCard key={cardObj.id} option={cardObj}></ClearanceCard>) )}
+                </div>
             
                 <div className="buttonContainer">
                     <div className="operator-status">
