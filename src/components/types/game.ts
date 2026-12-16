@@ -1,5 +1,5 @@
 export type GameStatus = 'jack-in' | 'playing' | 'game over' | 'victory';
-export type Difficulty = 'easy' | 'medium' | 'hard';
+export type Difficulty = 'street-kid' | 'netrunner' | 'cyberpsycho';
 
 export interface ClearanceOption {
     id: 'street-kid' | 'netrunner' | 'cyberpsycho',

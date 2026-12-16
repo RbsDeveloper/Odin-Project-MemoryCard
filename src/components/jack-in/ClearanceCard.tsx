@@ -1,13 +1,18 @@
-import type { ClearanceOption } from "../types/game";
+import type { ClearanceOption, Difficulty } from "../types/game";
 
-type ClearanceCardProps = {
+interface ClearanceCardProps {
     option: ClearanceOption;
+    selectedDifficulty: Difficulty;
+    onSelectDifficulty: (diff:Difficulty)=> void;
 }
 
-function ClearanceCard({option}:ClearanceCardProps) {
+function ClearanceCard({option, selectedDifficulty, onSelectDifficulty}:ClearanceCardProps) {
 
     return (
-        <div className="clearance-card" id={option.id}>
+        <div id={option.id} 
+            className={selectedDifficulty === option.id ? "clearance-card active": "clearance-card"}
+            onClick={()=>onSelectDifficulty(option.id)}
+            >
             <div className="card-header">
                 <span className="ice-lvl">{option.badge}</span>
             </div>

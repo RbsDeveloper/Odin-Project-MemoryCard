@@ -1,9 +1,14 @@
 import ProtocolAccordion from './ProtocolRules';
 import ClearanceCard from './ClearanceCard';
 import { ArrowUpRightIcon, DiamondIcon } from '@phosphor-icons/react'
-import type { ClearanceOption } from '../types/game';
+import type { ClearanceOption, Difficulty } from '../types/game';
 
-function JackInScreen (){
+interface jackInScreenProps {
+    selectedDifficulty: Difficulty,
+    onSelectDifficulty: (diff: Difficulty) => void;
+}
+
+function JackInScreen ({selectedDifficulty, onSelectDifficulty}:jackInScreenProps){
 
     const clearanceCardsList : ClearanceOption[] = [
         {
@@ -66,7 +71,7 @@ function JackInScreen (){
                 </div>
 
                 <div className="clearance-cards-container" id='clearanceContainer'>
-                    {clearanceCardsList.map( (cardObj) => (<ClearanceCard key={cardObj.id} option={cardObj}></ClearanceCard>) )}
+                    {clearanceCardsList.map( (cardObj) => (<ClearanceCard key={cardObj.id} option={cardObj} selectedDifficulty={selectedDifficulty} onSelectDifficulty={onSelectDifficulty}></ClearanceCard>) )}
                 </div>
             
                 <div className="buttonContainer">
