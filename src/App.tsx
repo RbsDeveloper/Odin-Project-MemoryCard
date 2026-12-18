@@ -34,7 +34,7 @@ function App() {
   return (
     <>
         <NavBar></NavBar>
-        <JackInScreen selectedDifficulty={gameDifficulty} onSelectDifficulty={setGameDifficulty}></JackInScreen>
+        <JackInScreen selectedDifficulty={gameDifficulty} onSelectDifficulty={setGameDifficulty} error={error} isLoading={isLoading}></JackInScreen>
         <Footer></Footer>
     </>
   )

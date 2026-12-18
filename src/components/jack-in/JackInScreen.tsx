@@ -6,9 +6,11 @@ import type { ClearanceOption, Difficulty } from '../types/game';
 interface jackInScreenProps {
     selectedDifficulty: Difficulty,
     onSelectDifficulty: (diff: Difficulty) => void;
+    error: string|null;
+    isLoading: boolean;
 }
 
-function JackInScreen ({selectedDifficulty, onSelectDifficulty}:jackInScreenProps){
+function JackInScreen ({selectedDifficulty, onSelectDifficulty, error, isLoading}:jackInScreenProps){
 
     const clearanceCardsList : ClearanceOption[] = [
         {
@@ -36,6 +38,17 @@ function JackInScreen ({selectedDifficulty, onSelectDifficulty}:jackInScreenProp
             levelTag: 'LEVEL_03',
         }
     ]
+
+    let statusHeadline = 'NEURAL LINK READY';
+    let statusSubtext = 'Awaiting operator authorization';
+
+    if(isLoading) {
+        statusHeadline = 'SYNCING DATA SHARDS...'
+        statusSubtext = 'Establishing neural link with night city servers';
+    } else if(error) {
+        statusHeadline = 'CONNECTION LOST';
+        statusSubtext = error;
+    }
 
 
     return (
@@ -78,13 +91,17 @@ function JackInScreen ({selectedDifficulty, onSelectDifficulty}:jackInScreenProp
                     <div className="operator-status">
                         <DiamondIcon></DiamondIcon>
                         <div className="operator-text">
-                            <h4 className="status-headline">NEURAL LINK READY</h4>
-                            <p className="status-subtext">Awaiting operator authorization</p>
+                            <h4 className="status-headline">{statusHeadline}</h4>
+                            <p className="status-subtext">{statusSubtext}</p>
                         </div>
                     </div>
 
-                    <button>
-                        [ JACK IN // START RUN ]
+                    <button
+                        type='button'
+                        disabled={isLoading}
+                        className={error ? 'retry btn' : 'jackIn btn'}
+                    >
+                        {error ? '[ RETRY LINK ]' : '[ JACK IN // START RUN ]'}
                         <ArrowUpRightIcon></ArrowUpRightIcon>
                     </button>
             </div>
