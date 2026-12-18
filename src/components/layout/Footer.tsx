@@ -11,7 +11,7 @@ function Footer() {
             </div>
 
             <div className="footer-right-side">
-                <p>LOCAL SESSION <div className="connection-dot"></div></p>
+                <p>LOCAL SESSION <span className="connection-dot"></span></p>
             </div>
         </footer>
     )

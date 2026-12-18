@@ -9,3 +9,9 @@ export interface ClearanceOption {
     description: string,
     levelTag: string
 }
+
+export interface ShardCard {
+    id: string;
+    title: string;
+    imageUrl: string;
+}
