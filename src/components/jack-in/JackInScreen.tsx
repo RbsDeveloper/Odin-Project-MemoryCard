@@ -8,9 +8,10 @@ interface jackInScreenProps {
     onSelectDifficulty: (diff: Difficulty) => void;
     error: string|null;
     isLoading: boolean;
+    onStartGame:()=>void;
 }
 
-function JackInScreen ({selectedDifficulty, onSelectDifficulty, error, isLoading}:jackInScreenProps){
+function JackInScreen ({selectedDifficulty, onSelectDifficulty, error, isLoading, onStartGame}:jackInScreenProps){
 
     const clearanceCardsList : ClearanceOption[] = [
         {
@@ -100,6 +101,7 @@ function JackInScreen ({selectedDifficulty, onSelectDifficulty, error, isLoading
                         type='button'
                         disabled={isLoading}
                         className={error ? 'retry btn' : 'jackIn btn'}
+                        onClick={onStartGame}
                     >
                         {error ? '[ RETRY LINK ]' : '[ JACK IN // START RUN ]'}
                         <ArrowUpRightIcon></ArrowUpRightIcon>
